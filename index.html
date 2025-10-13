@@ -516,6 +516,22 @@
             color: var(--color-primary);
             font-weight: bold;
         }
+        
+        /* ------------------- */
+        /* "Mis Trabajos" & "Currículo" Section */
+        /* ------------------- */
+        .works-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+
+        @media(min-width: 768px){
+            .works-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
 
         /* ------------------- */
         /* "Servicios" Section */
@@ -602,91 +618,6 @@
              font-weight: 500;
              color: var(--color-primary);
         }
-
-        /* ------------------- */
-        /* Generic Carousel Styles (for CV & Works) */
-        /* ------------------- */
-        .slider-wrapper {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .slider-container {
-            display: flex;
-            overflow: hidden;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-subtle);
-        }
-
-        .slider-slide {
-            flex: 0 0 100%;
-            scroll-snap-align: start;
-            text-align: center;
-        }
-
-        .slider-slide img {
-            max-width: 100%;
-            max-height: 500px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-        }
-
-        .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background-color: rgba(14, 42, 75, 0.5);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: var(--transition-main);
-            z-index: 10;
-        }
-
-        .slider-btn:hover {
-            background-color: var(--color-primary);
-        }
-
-        .slider-btn--left {
-            left: -20px;
-        }
-
-        .slider-btn--right {
-            right: -20px;
-        }
-
-        .slider-dots-container {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .slider-dot-item {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: var(--color-beige);
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            transition: var(--transition-main);
-        }
-
-        .slider-dot-item.active {
-            background-color: var(--color-primary);
-            transform: scale(1.2);
-        }
-
 
         /* ------------------- */
         /* "Testimonios" Section */
@@ -1073,25 +1004,24 @@
         <!-- Mis Trabajos Section -->
         <section id="mis-trabajos">
             <div class="container">
-                <h2>Mis Trabajos</h2>
-                <div class="slider-wrapper reveal" data-slider="works">
-                    <button class="slider-btn slider-btn--left" aria-label="Anterior trabajo">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                    </button>
-                    <div class="slider-container">
-                        <div class="slider-slide">
-                            <img src="https://res.cloudinary.com/dm2g8wqvx/image/upload/v1760380954/1_vf6xzn.png" alt="Ejemplo de trabajo 1" loading="lazy">
-                        </div>
-                        <div class="slider-slide">
-                            <img src="https://res.cloudinary.com/dm2g8wqvx/image/upload/v1760380954/2_na94ss.png" alt="Ejemplo de trabajo 2" loading="lazy">
-                        </div>
+                <h2>Experiencia y Publicaciones</h2>
+                <div class="works-grid">
+                    <div class="reveal">
+                        <h3>Experiencia Laboral</h3>
+                        <ul class="credentials-list">
+                            <li>Consultorio privado, atención a adolescentes y adultos.</li>
+                            <li>Desde hace 15 años desempeño funciones en la UP3.</li>
+                            <li>11 años en la UP3 en el Centro de Conductas Adictivas, con extensa formación teórica y práctica en dicha problemática.</li>
+                        </ul>
                     </div>
-                    <button class="slider-btn slider-btn--right" aria-label="Siguiente trabajo">
-                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                    </button>
-                </div>
-                <div class="slider-dots-container">
-                    <!-- Dots will be generated by JS -->
+                    <div class="reveal" style="--delay: 100ms;">
+                        <h3>Exposiciones y Congresos</h3>
+                        <ul class="credentials-list">
+                            <li>Expositora en Enfoque Espacio en Interlocución y Debate 2015. Jornada Anual: "Síntomas Actuales". Título: "Silencios".</li>
+                            <li>Expositora en Congreso "One Line Ética y Cine" UBA, 2015.</li>
+                            <li>Expositora en APDEBA, 11ª Jornada de Hospitales e Instituciones Públicas y Privadas en el Siglo XXI, 2016. Trabajo titulado: "Desafíos y Avatares en una Institución Penitenciaria".</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1099,7 +1029,7 @@
         <!-- Servicios Section -->
         <section id="servicios" style="background-color: #f7ede1;">
             <div class="container">
-                <h2>¿Cómo puedo ayudarte?</h2>
+                <h2>Mis Servicios</h2>
                 <div class="services-grid">
                     <!-- Servicio 1 -->
                     <div class="service-card reveal">
@@ -1137,26 +1067,8 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Servicio 3 -->
-                    <div class="service-card reveal" style="--delay: 160ms;">
-                        <div class="service-card__icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a5 5 0 0 0 5-5 5 5 0 0 0-5-5 5 5 0 0 0-5 5c0 1.8.8 3.4 2 4.3"/><path d="M12 12v10m-4-10a5 5 0 0 0-2 4.3 5 5 0 0 0 5 5 5 5 0 0 0 5-5c0-1.8-.8-3.4-2-4.3"/><path d="m10.1 9.4 3.8 3.8"/><path d="M2 13h2"/><path d="M20 13h2"/><path d="m4.2 19.8 1.4-1.4"/><path d="m18.4 18.4 1.4 1.4"/></svg>
-                        </div>
-                        <div class="service-card__header" role="button" aria-expanded="false">
-                            <div>
-                                <h3>Atención a Adolescentes</h3>
-                                <p>Acompañamiento en una etapa clave.</p>
-                            </div>
-                             <svg class="service-card__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </div>
-                        <div class="service-card__content">
-                            <div>
-                                <p>Un espacio seguro para que los adolescentes puedan expresar sus conflictos, dudas e inseguridades, facilitando la elaboración de los cambios propios de esta etapa vital.</p>
-                            </div>
-                        </div>
-                    </div>
                      <!-- Servicio 4 -->
-                    <div class="service-card reveal" style="--delay: 240ms;">
+                    <div class="service-card reveal" style="--delay: 160ms;">
                         <div class="service-card__icon">
                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 22-1-1-1 1"/><path d="m2 22 1-1 1 1"/><path d="M12 18v-1.5a2.5 2.5 0 0 0-5 0V18"/><path d="M12 6v6"/></svg>
                         </div>
@@ -1213,33 +1125,25 @@
         <section id="curriculo" style="background-color: #f7ede1;">
             <div class="container">
                 <h2>Currículo y Formación</h2>
-                <div class="slider-wrapper reveal" data-slider="cv">
-                    <button class="slider-btn slider-btn--left" aria-label="Anterior certificado">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                    </button>
-                    <div class="slider-container">
-                        <div class="slider-slide">
-                            <img src="https://res.cloudinary.com/dm2g8wqvx/image/upload/v1760380593/1_bospcg.png" alt="Certificado de formación 1" loading="lazy">
-                        </div>
-                        <div class="slider-slide">
-                            <img src="https://res.cloudinary.com/dm2g8wqvx/image/upload/v1760380593/2_hjanid.png" alt="Certificado de formación 2" loading="lazy">
-                        </div>
-                        <div class="slider-slide">
-                            <img src="https://res.cloudinary.com/dm2g8wqvx/image/upload/v1760380593/3_v0dvzu.png" alt="Certificado de formación 3" loading="lazy">
-                        </div>
-                        <div class="slider-slide">
-                            <img src="https://res.cloudinary.com/dm2g8wqvx/image/upload/v1760380593/4_wcfwpg.png" alt="Certificado de formación 4" loading="lazy">
-                        </div>
-                        <div class="slider-slide">
-                            <img src="https://res.cloudinary.com/dm2g8wqvx/image/upload/v1760380594/5_thrpfb.png" alt="Certificado de formación 5" loading="lazy">
-                        </div>
+                <div class="works-grid">
+                    <div class="reveal">
+                        <h3>Formación Académica</h3>
+                        <ul class="credentials-list">
+                            <li>Psicóloga con orientación Psicoanalítica. Graduada de la Facultad de Psicología, UNR (1996).</li>
+                            <li>Formación en Psicoanálisis en la EOL (Escuela de Orientación Lacaniana) de Rosario.</li>
+                            <li>Formación clínica en ICdeBA (Instituto Clínico de Buenos Aires).</li>
+                        </ul>
                     </div>
-                    <button class="slider-btn slider-btn--right" aria-label="Siguiente certificado">
-                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                    </button>
-                </div>
-                <div class="slider-dots-container">
-                    <!-- Dots will be generated by JS -->
+                    <div class="reveal" style="--delay: 100ms;">
+                        <h3>Especialización Forense y Cursos</h3>
+                        <ul class="credentials-list">
+                            <li>Especialización en Psicología Forense (UBA).</li>
+                            <li>Perito Diplomada en Psicología Jurídica (UAI, 2013).</li>
+                            <li>Curso Anual Teórico-Práctico de Psicología Jurídica (APFRA, 2010).</li>
+                            <li>2° Congreso Virtual Patagónico de Psicología Forense.</li>
+                            <li>Curso de Diseño de Monografías, Tesis y Trabajos Científicos (AASM).</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1485,62 +1389,6 @@
                 }
             });
             
-            // --- Generic Carousel Initializer ---
-            function initializeSlider(sliderSelector) {
-                const sliderWrapper = document.querySelector(`[data-slider="${sliderSelector}"]`);
-                if (!sliderWrapper) return;
-
-                const sliderContainer = sliderWrapper.querySelector('.slider-container');
-                const slides = sliderContainer.querySelectorAll('.slider-slide');
-                const prevButton = sliderWrapper.querySelector('.slider-btn--left');
-                const nextButton = sliderWrapper.querySelector('.slider-btn--right');
-                const dotsContainer = sliderWrapper.nextElementSibling;
-                let currentIndex = 0;
-
-                if (slides.length <= 1) {
-                    prevButton.style.display = 'none';
-                    nextButton.style.display = 'none';
-                    return;
-                }
-                
-                // Create dots
-                dotsContainer.innerHTML = '';
-                slides.forEach((_, i) => {
-                    const dot = document.createElement('button');
-                    dot.classList.add('slider-dot-item');
-                    if (i === 0) dot.classList.add('active');
-                    dot.setAttribute('aria-label', `Ir al item ${i + 1}`);
-                    dot.addEventListener('click', () => goToSlide(i));
-                    dotsContainer.appendChild(dot);
-                });
-
-                const dots = dotsContainer.querySelectorAll('.slider-dot-item');
-
-                const goToSlide = (index) => {
-                    sliderContainer.scrollTo({
-                        left: slides[index].offsetLeft,
-                        behavior: 'smooth'
-                    });
-                    currentIndex = index;
-                    dots.forEach((dot, i) => {
-                        dot.classList.toggle('active', i === currentIndex);
-                    });
-                };
-
-                nextButton.addEventListener('click', () => {
-                    const newIndex = (currentIndex + 1) % slides.length;
-                    goToSlide(newIndex);
-                });
-
-                prevButton.addEventListener('click', () => {
-                    const newIndex = (currentIndex - 1 + slides.length) % slides.length;
-                    goToSlide(newIndex);
-                });
-            }
-
-            initializeSlider('cv');
-            initializeSlider('works');
-
             // --- Testimonial Slider ---
             const slides = document.querySelectorAll('.testimonial-slide');
             const dots = document.querySelectorAll('.slider-controls .slider-dot');
@@ -1651,6 +1499,8 @@
     </script>
 </body>
 </html>
+
+
 
 
 
